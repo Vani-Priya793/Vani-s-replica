@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vani's replica</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if needs_login %}
+  <main class="gate">
+    <div class="brand-mark">V</div><p class="eyebrow">PRIVATE PREVIEW</p>
+    <h1>Vani's replica</h1><p class="muted">Enter the access code Vani shared with you.</p>
+    {% if login_error %}<p class="error">{{ login_error }}</p>{% endif %}
+    <form method="post" class="login-form"><input type="password" name="password" placeholder="Access code" required autofocus><button>Unlock</button></form>
+    <p class="tiny">This is an AI representative demo. It only shares facts in its approved knowledge base.</p>
+  </main>
+{% else %}
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">V</div><div><b>Vani's replica</b><small>Personal AI representative</small></div></div>
+      <div class="side-card"><span class="status-dot"></span><span>Knowledge base active</span></div>
+      <p class="side-label">YOUR SPACE</p>
+      <button class="nav active" data-tab="chat">✦ &nbsp; Chat with Vani</button>
+      <button class="nav" data-tab="draft">✎ &nbsp; Draft a message</button>
+      <div class="side-note"><b>Privacy first</b><p>Answers use confirmed facts only. Unknown details are never made up.</p></div>
+      <form action="/logout" method="post"><button class="logout">Lock replica</button></form>
+    </aside>
+    <main class="main">
+      <header><div><p class="eyebrow">WELCOME</p><h1>A little window into Vani.</h1><p class="muted">Ask about her studies, skills, projects, or create a message draft.</p></div><div class="avatar">VP</div></header>
+      <section id="chat-panel" class="panel">
+        <div class="panel-heading"><div><h2>Chat with Vani</h2><p>Friendly answers, based on confirmed information.</p></div><span class="pill">● Online demo</span></div>
+        <div id="messages" class="messages">
+          <div class="message bot"><div class="mini-avatar">V</div><div><b>Vani's replica</b><p>Hey! I'm Vani's replica. Ask me something about Vani — her education, technical skills, or projects. 😊</p></div></div>
+        </div>
+        <div class="suggestions"><button class="suggestion">Tell me about Vani</button><button class="suggestion">What projects has she worked on?</button><button class="suggestion">What is she learning?</button></div>
+        <form id="chat-form" class="composer"><input id="chat-input" placeholder="Ask something about Vani..." autocomplete="off" required><button aria-label="Send">➜</button></form>
+      </section>
+      <section id="draft-panel" class="panel hidden">
+        <div class="panel-heading"><div><h2>Draft a message</h2><p>Prepare a reply for Vani to review. Nothing is sent automatically.</p></div><span class="pill">Review required</span></div>
+        <form id="draft-form" class="draft-form">
+          <label>What is the message about?<input id="purpose" placeholder="e.g. replying to a workshop invitation" required></label>
+          <label>Extra details <span class="muted">(optional)</span><textarea id="details" rows="4" placeholder="Add context you want included..."></textarea></label>
+          <label>Tone<select id="tone"><option>casual and friendly</option><option>polite and professional</option><option>short and simple</option></select></label>
+          <button class="primary">Create draft</button>
+        </form>
+        <div id="draft-result" class="draft-result hidden"><div class="result-top"><b>Your draft</b><button id="copy-draft" class="copy">Copy text</button></div><pre id="draft-text"></pre><p class="tiny">Review and edit this draft before sending it yourself.</p></div>
+      </section>
+      <footer>Made with care · Vani's replica <span>Not Vani herself — an AI representative.</span></footer>
+    </main>
+  </div>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
